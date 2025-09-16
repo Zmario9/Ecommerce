@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/login.css" />
+    <title>Inicio de sesión</title>
+  </head>
+  <body>
+    <section id="Contactos">
+      <section class="contacts-form">
+        <h2 class="contacts-form__title">Formulario de contacto</h2>
+        <form class="contacts-form__form">
+          <label class="contacts-form__label" for="name">Nombre</label>
+          <input
+            class="contacts-form__input"
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Tú nombre"
+            required
+          />
+
+          <label class="contacts-form__label" for="phone">Telefono</label>
+          <input
+            class="contacts-form__input"
+            type="number"
+            name="phone"
+            id="phone"
+            placeholder="Número de telefono"
+            required
+          />
+
+          <label class="contacts-form__label" for="email">Email</label>
+          <input
+            class="contacts-form__input"
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Correo@gmail.com"
+            required
+          />
+
+          <label class="contacts-form__label" for="message">Mensaje</label>
+          <textarea
+            class="contacts-form__textarea"
+            name="message"
+            id="message"
+            cols="30"
+            rows="5"
+            placeholder="Deja un mensaje"
+          ></textarea>
+          <a class="btn" href="../views/index.html">Enviar</a>
+        </form>
+      </section>
+    </section>
+  </body>
+</html>

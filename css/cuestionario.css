@@ -1,0 +1,77 @@
+/* ----------------------------- johny codigo ------------------------------------------ */
+
+/* Estilos para el contenedor de los 3 juegos */
+.games-container {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+    padding-top: 200px;
+    height: 50%;
+    width: 100%;
+}
+
+/* Estilos para cada columna de juego */
+.game-column {
+    border: 3px solid var(--primary-color);
+    padding: 20px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.question-text {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+.options-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Estilos para las etiquetas */
+.option-label {
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover: se mantiene igual. */
+.option-label:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilo para las respuestas correctas seleccionadas. */
+.option-radio.correcta:checked + .option-label {
+    background-color: #d4edda; /* Verde claro */
+    border-color: #28a745; /* Verde oscuro */
+    color: #155724; /* Color de texto oscuro para el verde */
+}
+
+/* Estilo para las respuestas incorrectas seleccionadas. */
+.option-radio.incorrecta:checked + .option-label {
+    background-color: #f8d7da; /* Rojo claro */
+    border-color: #dc3545; /* Rojo oscuro */
+    color: #721c24; /* Color de texto oscuro para el rojo */
+}
+
+/* Estilos para indicar si la respuesta es correcta o incorrecta */
+.feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+    height: 25px;
+}
+
+/* Oculta los botones de radio nativos */
+.option-radio {
+    display: none;
+}

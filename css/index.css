@@ -1,15 +1,10 @@
 @import url("fuentes.css");
+@import url("globalValues.css");
+@import url("header.css");
+@import url("productos.css");
+@import url("cuestionario.css");
 
 /* Reseteo de estilos */
-* {
-  padding: 0;
-  margin: 0;
-  box-sizing: border-box;
-  font-family: "Outfit", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  font-style: normal;
-}
 
 /* Variables de colores */
 :root {
@@ -44,74 +39,6 @@
   }
 }
 
-/* ------------------------------ HEADER ----------------------------- */
-
-/* Estructura y visualización del header */
-.header {
-  display: flex;
-  flex-flow: row nowrap;
-  justify-content: space-between;
-  position: fixed;
-  top: 0;
-  align-items: center;
-  height: 100px;
-  width: 100%;
-  padding-left: 30px;
-  padding-right: 30px;
-  background-color: var(--secondary-color);
-  z-index: 100;
-}
-
-.header-logo {
-  height: 80%;
-}
-
-/* Estructura y visualización del menú de navegación */
-.header-nav-list {
-  display: flex;
-  flex-flow: row nowrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.6em;
-  list-style: none;
-}
-
-.header-nav-list-item {
-  font-size: 1.6em;
-  color: var(--terceary-color);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative; /* Agregado para que el pseudo-elemento `::after` funcione correctamente */
-}
-
-.header-nav-list-item a {
-  /* Estilos para el enlace dentro del li */
-  text-decoration: none;
-  color: var(--terceary-color);
-}
-
-/* Contenedor after para la animación de bordeado inferior */
-.header-nav-list-item::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background-color: var(--terceary-color);
-  transition: width 0.3s ease; /* Agregada transición para la animación del borde */
-}
-
-/* Animación y efectos de la lista de navegación */
-.header-nav-list-item:hover {
-  transform: scale(1.1);
-}
-
-.header-nav-list-item:hover::after {
-  width: 100%;
-}
-
 /* ------------------------------ MAIN ----------------------------- */
 .main-content {
   display: flex;
@@ -126,7 +53,7 @@
 
 /* Estructurado de la sección 1 */
 .main-content-section:nth-child(1) {
-  flex-flow: column nowrap;
+  flex-flow: row nowrap;
   align-items: center;
   justify-content: center;
   padding: 3em;
@@ -199,87 +126,72 @@
   background-color: var(--terceary-color);
 }
 
-.main-content-product-card {
-  display: flex;
-  height: 300px;
-  overflow: hidden;
-}
-.main-content-product-card {
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 1px 10px 24px -4px var(--primary-color);
-  -webkit-box-shadow: 1px 10px 24px -4px var(--primary-color);
-  -moz-box-shadow: 1px 10px 24px -4px var(--primary-color);
+.section-4 {
+  background-image: url("../src/mapa-lara-bien.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
 }
 
-/* --- LIGHTBOX (Galería Interactiva) --- */
-
-/* Oculta los checkboxes */
-.gallery-checkbox {
-  display: none;
+/* Muestra la capa al hacer hover sobre la tarjeta de producto */
+.main-content-product-card:hover .product-card-overlay {
+  opacity: 1; /* Hace que la capa sea visible */
+  pointer-events: auto; /* Permite interactuar con la capa si hay elementos dentro */
 }
 
-.gallery-label {
-  width: 100%;
-  height: 100%;
+/* Opcional: Para el título de productos en el grid */
+.section-2-title {
+  color: var(--terceary-color); /* o un color que contraste con tu fondo */
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px; /* Un poco de espacio debajo del título */
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--primary-color);
+    color: var(--terceary-color);
+    text-align: center;
+    padding: 10px;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#youtube:hover, #twitter:hover, #facebook:hover, #github:hover{
+  transform: rotate(360deg);
+}
+
+#youtube, #twitter, #facebook, #github {
+  color: var(--terceary-color);
+  transition: all 0.5s ease;
   cursor: pointer;
-  transition-duration: 0.5s;
-}
-.gallery-label h3 {
-  position: absolute;
-  font-size: 2em;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-/* Oculta la miniatura al hacer clic en ella */
-.gallery-label img {
-  pointer-events: none;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
 }
 
-.gallery-label:hover {
-  transform: scale(1.1);
+#youtube:hover{
+  color: #FF1811;
 }
 
-/* Estilos iniciales para el lightbox (oculto) */
-.gallery-lightbox {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.8);
+#twitter:hover{
+  color: #1C9CEA;
+}
+
+#facebook:hover{
+  color: #0866FF;
+}
+
+#github:hover{
+  color: #F7F7F7;
+}
+
+.main-footer-social {
   display: flex;
-  justify-content: center;
+  flex-flow: row nowrap;
+  justify-content: space-between;
   align-items: center;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  z-index: 999;
-}
-
-/* Estilos para la imagen dentro del lightbox */
-.gallery-lightbox img {
-  max-width: 90%;
-  max-height: 90%;
-}
-
-/* Muestra el lightbox cuando su checkbox está 'checked' */
-.gallery-checkbox:checked ~ .gallery-lightbox {
-  visibility: visible;
-  opacity: 1;
-}
-
-/* Estilos para el botón de cierre */
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: white;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
+  gap: 1.4em;
+  list-style: none;
 }

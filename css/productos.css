@@ -1,0 +1,128 @@
+.main-content-product-card {
+  display: flex;
+  height: 300px;
+  overflow: hidden;
+  position: relative;
+}
+.main-content-product-card {
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 1px 10px 24px -4px var(--primary-color);
+  -webkit-box-shadow: 1px 10px 24px -4px var(--primary-color);
+  -moz-box-shadow: 1px 10px 24px -4px var(--primary-color);
+}
+
+.main-content-product-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; /* Elimina espacio extra debajo de la imagen */
+  transition: transform 0.3s ease;
+}
+
+/* --- LIGHTBOX (Galería Interactiva) --- */
+
+/* Oculta los checkboxes */
+.gallery-checkbox {
+  display: none;
+}
+
+.gallery-label {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition-duration: 0.5s;
+}
+.gallery-label span {
+  position: absolute;
+  font-size: 1.2em;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--primary-color);
+}
+/* Oculta la miniatura al hacer clic en ella */
+.gallery-label img {
+  pointer-events: none;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+.gallery-label:hover {
+  transform: scale(1.1);
+}
+
+/* Estilos iniciales para el lightbox (oculto) */
+.gallery-lightbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 999;
+}
+
+/* Estilos para la imagen dentro del lightbox */
+.gallery-lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+/* Muestra el lightbox cuando su checkbox está 'checked' */
+.gallery-checkbox:checked ~ .gallery-lightbox {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Estilos para el botón de cierre */
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  color: white;
+  font-size: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Estilos de la capa de superposición (overlay) */
+.product-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.1
+  ); /* Un fondo ligeramente blanco transparente */
+  backdrop-filter: blur(5px); /* El efecto de desenfoque */
+  opacity: 0; /* Oculta la capa por defecto */
+  transition: opacity 0.3s ease; /* Transición suave para la aparición */
+  pointer-events: none; /* Permite hacer clic a través del overlay al elemento de abajo */
+  z-index: 1; /* Asegura que esté por encima de la imagen pero debajo de cualquier texto/icono */
+}
+
+/* Muestra la capa al hacer hover sobre la tarjeta de producto */
+.main-content-product-card:hover .product-card-overlay {
+  opacity: 1; /* Hace que la capa sea visible */
+  pointer-events: auto; /* Permite interactuar con la capa si hay elementos dentro */
+}
+
+/* Opcional: Para el título de productos en el grid */
+.section-2-title {
+  color: var(--terceary-color); /* o un color que contraste con tu fondo */
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 20px; /* Un poco de espacio debajo del título */
+}

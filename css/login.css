@@ -1,0 +1,107 @@
+@import url("fuentes.css");
+@import url("globalValues.css");
+
+body{
+    min-height: 100vh;
+    padding: 12vh;
+    background-image: url("../src/mountain-meadow.webp");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+.shadow-drop-center {
+    animation: shadow-drop-center 0.4s linear both;
+}
+
+@keyframes shadow-drop-center {
+    0% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 20px 0 rgba(255, 255, 255, .55)
+    }
+}
+
+/* Animación de sombra y borde al enfocar un campo */
+.contacts-form__input:focus,
+.contacts-form__textarea:focus {
+    box-shadow: 0 0 15px var(--terceary-color);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.contacts-form {
+    max-width: 440px;
+    border: 2px solid black;
+    box-shadow: 0 0 20px rgb(0, 0, 0.2);
+    background: var(--secondary-color);
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+    margin: 0 auto;
+}
+
+.contacts-form .contacts-form__title {
+    margin-top: 20px;
+    color: #fff;
+
+}
+
+.contacts-form__form {
+    display: flex;
+    flex-direction: column;
+    margin: 20px;
+}
+
+.contacts-form__form label {
+    text-align: left;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.contacts-form__input,
+.contacts-form__textarea {
+    border-radius: 20px;
+    margin-bottom: 10px;
+    padding: 10px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--terceary-color);
+    outline: none;
+    resize: none;
+}
+
+.contacts-form__input::placeholder,
+.contacts-form__textarea::placeholder {
+    color: var(--secondary-color);
+    /* Usar una variable de color */
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #d6f1ec;
+}
+
+.btn {
+    text-decoration: none;
+    color: black;
+    width: 50%;
+    background-color: #fff;
+    display: block;
+    margin: 0 auto;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #d6f1ec;
+    transform: translateY(-2px);
+    animation: shadow-drop-center 0.4s linear both;
+}

@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Métadatos de la página -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Proyecto de ecommerce estático con HTML5 y CSS3. Tienda de productos, juegos interactivos y mapa de productos."
+    />
+    <meta
+      name="keywords"
+      content="HTML5, CSS3, ecommerce, tienda online, carrito de compras, sitio web estático"
+    />
+    <meta name="author" content="José Correa - Jonathan Campos" />
+    <meta property="og:title" content="Mi Tienda Estática" />
+    <meta
+      property="og:description"
+      content="Simulación de ecommerce con HTML5 y CSS3, sin JavaScript."
+    />
+    <meta property="og:image" content="src/screen-page-reference.JPG" />
+    <meta property="og:url" content="URL_DEL_SITIO.com" />
+    <link rel="stylesheet" href="../css/index.css" />
+    <title>Ecommerce con HTML5 y CSS3</title>
+  </head>
+  <body>
+    <!-- Header o encabezado de la página web-->
+    <header id="navigationHeader" class="header">
+      <!-- Logotipo de la página -->
+      <img
+        class="header-logo"
+        src="../src/SPRSHOPDEFINITIVELOGOTYPE.png"
+        alt="Shop logotype"
+      />
+      <!-- Menú de navegación -->
+      <nav class="header-nav">
+        <ul class="header-nav-list">
+          <!-- Elementos del menú con su respectivo url -->
+          <li class="header-nav-list-item"><a href="#Inicio">Inicio</a></li>
+          <li class="header-nav-list-item">
+            <a href="#Productos">Productos</a>
+          </li>
+          <li class="header-nav-list-item"><a href="#Juegos">Juegos</a></li>
+          <li class="header-nav-list-item">
+            <a href="#MapaInteractivo">Mapa interactivo</a>
+          </li>
+          <li class="header-nav-list-item">
+            <a href="../views/login.html">Contáctanos</a>
+          </li>
+          <li class="header-nav-list-item" id="cart">
+            <img src="../src/carrito.png" alt="Carrito de compras" />
+            <article id="carrito" class="car-style">
+              <section class="cart__container">
+                <div class="cart-box">
+                  <h2 class="cart-title">EL carrito esta vacio</h2>
+                  <div class="cart-header">
+                    <p>Imagen</p>
+                    <p>Nombre</p>
+                    <p>Precio</p>
+                    <p>Cantidad</p>
+                  </div>
+                  <div class="cart-items">
+                    <div class="cart-item">
+                      <img
+                        class="Photo_table"
+                        src="/Imagenes/mesa.png"
+                        alt="Imagen de mesa hecha a mano"
+                      />
+                      <p class="item-name">Table</p>
+                      <p class="item-price">$299</p>
+                      <div class="item-quantity">
+                        <button class="quantity-btn">-</button>
+                        <span>1</span>
+                        <button class="quantity-btn">+</button>
+                      </div>
+                      <button class="remove-item">✖</button>
+                    </div>
+                  </div>
+
+                  <div class="cart-total">
+                    <p>Total pagar:</p>
+                    <span class="total-price">$899</span>
+                  </div>
+
+                  <button class="btn-clear-cart">VACIAR CARRITO</button>
+                </div>
+              </section>
+            </article>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <!-- Apertura del main-->
+    <main class="main-content">
+      <section id="Inicio" class="main-content-section section-1">
+        <h1 class="section-1-title">Bienvenidos a nuestra tienda</h1>
+        <p class="section-1-paragraph">
+          El objetivo del presente proyecto es demostrar nuestros conocimientos
+          relacionados con <span>HTML</span> y <span>CSS</span> Vanilla en un
+          simple <span>Ecommerce</span>
+        </p>
+      </section>
+      <!-- Apertura de la galeria de productos -->
+      <section id="Productos" class="main-content-section section-2">
+        <h1 id="" class="section-2-title">Nuestros Productos</h1>
+        <!-- Contenedor donde se muestra el producto a traves de un "lightbox" -->
+        <article class="main-content-product-card">
+          <!-- Checkbox que esconderemos para generar el "lightbox" usando la técnica "checkbox hack"-->
+          <input type="checkbox" id="img-1" class="gallery-checkbox" />
+          <label for="img-1" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/mesas-madera.jpg"
+              alt="Producto 1"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-1" class="lightbox-close">×</label>
+            <img src="../src/mesas-madera.jpg" alt="Producto 1 en grande" />
+          </article>
+        </article>
+
+        <article class="main-content-product-card">
+          <input type="checkbox" id="img-2" class="gallery-checkbox" />
+          <label for="img-2" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/muebles-4.png"
+              alt="Producto 2"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-2" class="lightbox-close">×</label>
+            <img src="../src/muebles-4.png" alt="Producto 2 en grande" />
+          </article>
+        </article>
+
+        <article class="main-content-product-card">
+          <input type="checkbox" id="img-3" class="gallery-checkbox" />
+          <label for="img-3" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/producto-3.png"
+              alt="Producto 3"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-3" class="lightbox-close">×</label>
+            <img src="../src/producto-3.png" alt="Producto 3 en grande" />
+          </article>
+        </article>
+
+        <article class="main-content-product-card">
+          <input type="checkbox" id="img-4" class="gallery-checkbox" />
+          <label for="img-4" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/muebles-5.png"
+              alt="Producto 4"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-4" class="lightbox-close">×</label>
+            <img src="../src/muebles-5.png" alt="Producto 4 en grande" />
+          </article>
+        </article>
+
+        <article class="main-content-product-card">
+          <input type="checkbox" id="img-5" class="gallery-checkbox" />
+          <label for="img-5" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/sofa-verde.jpg"
+              alt="Producto 5"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-5" class="lightbox-close">×</label>
+            <img src="../src/sofa-verde.jpg" alt="Producto 5 en grande" />
+          </article>
+        </article>
+
+        <article class="main-content-product-card">
+          <input type="checkbox" id="img-6" class="gallery-checkbox" />
+          <label for="img-6" class="gallery-label">
+            <img
+              class="main-content-product-card-img"
+              src="../src/sofa-en-pasto.jpg"
+              alt="Producto 6"
+            />
+            <article class="product-card-overlay">
+              <span>(Click para zoom)</span>
+            </article>
+          </label>
+          <article class="gallery-lightbox">
+            <label for="img-6" class="lightbox-close">×</label>
+            <img src="../src/sofa-en-pasto.jpg" alt="Producto 6 en grande" />
+          </article>
+        </article>
+      </section>
+
+      <!-- Apertura de la seccion de juegos -->
+      <section id="Juegos" class="main-content-section">
+        <article class="games-container">
+          <article class="game-column">
+            <span class="question-text">
+              ¿Cuál de estos es un lenguaje de programación?
+            </span>
+            <article class="options-group">
+              <input
+                type="radio"
+                id="q1-opt1"
+                name="pregunta1"
+                class="option-radio incorrecta"
+              />
+              <label for="q1-opt1" class="option-label">HTML</label>
+
+              <input
+                type="radio"
+                id="q1-opt2"
+                name="pregunta1"
+                class="option-radio incorrecta"
+              />
+              <label for="q1-opt2" class="option-label">CSS</label>
+
+              <input
+                type="radio"
+                id="q1-opt3"
+                name="pregunta1"
+                class="option-radio correcta"
+              />
+              <label for="q1-opt3" class="option-label">Java</label>
+            </article>
+          </article>
+
+          <article class="game-column">
+            <span class="question-text">
+              ¿Qué lenguaje se usa para estilizar una página web?
+            </span>
+            <article class="options-group">
+              <input
+                type="radio"
+                id="q2-opt1"
+                name="pregunta2"
+                class="option-radio correcta"
+              />
+              <label for="q2-opt1" class="option-label">CSS</label>
+
+              <input
+                type="radio"
+                id="q2-opt2"
+                name="pregunta2"
+                class="option-radio incorrecta"
+              />
+              <label for="q2-opt2" class="option-label">Java</label>
+
+              <input
+                type="radio"
+                id="q2-opt3"
+                name="pregunta2"
+                class="option-radio incorrecta"
+              />
+              <label for="q2-opt3" class="option-label">Python</label>
+            </article>
+          </article>
+
+          <article class="game-column">
+            <span class="question-text">
+              ¿Cuál es el acrónimo de 'HyperText Markup Language'?
+            </span>
+            <article class="options-group">
+              <input
+                type="radio"
+                id="q3-opt1"
+                name="pregunta3"
+                class="option-radio incorrecta"
+              />
+              <label for="q3-opt1" class="option-label">CSS</label>
+
+              <input
+                type="radio"
+                id="q3-opt2"
+                name="pregunta3"
+                class="option-radio correcta"
+              />
+              <label for="q3-opt2" class="option-label">HTML</label>
+
+              <input
+                type="radio"
+                id="q3-opt3"
+                name="pregunta3"
+                class="option-radio incorrecta"
+              />
+              <label for="q3-opt3" class="option-label">Java</label>
+            </article>
+          </article>
+        </article>
+      </section>
+      <section id="MapaInteractivo" class="main-content-section section-4">
+        <article id="espacio1">
+          <svg></svg>
+          <article></article>
+        </article>
+        <article id="espacio2">
+          <svg></svg>
+          <article></article>
+        </article>
+        <article id="espacio3">
+          <svg></svg>
+          <article></article>
+        </article>
+      </section>
+    </main>
+    <!-- Apertura del footer-->
+    <footer class="main-footer">
+      <p>
+        © 2023 José Correa / Jonathan Campos - Todos los derechos reservados.
+      </p>
+      <ul class="main-footer-social">
+        <li><ion-icon id="facebook" name="logo-facebook"></ion-icon></li>
+        <li><ion-icon id="twitter" name="logo-twitter"></ion-icon></li>
+        <li><ion-icon id="youtube" name="logo-youtube"></ion-icon></li>
+        <li><ion-icon id="github" name="logo-github"></ion-icon></li>
+      </ul>
+    </footer>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>
