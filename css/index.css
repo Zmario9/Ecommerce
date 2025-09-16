@@ -4,18 +4,6 @@
 @import url("productos.css");
 @import url("cuestionario.css");
 
-/* Reseteo de estilos */
-
-/* Variables de colores */
-:root {
-  --primary-color: #0c1618;
-  --secondary-color: #004643;
-  --terceary-color: #faf4d3;
-  --html-color: #fe5225;
-  --css-color: #2facdf;
-  --ecommerce-color: #13a655;
-}
-
 /* KEYFRAMES */
 
 @keyframes fade-in-animation {
