@@ -122,29 +122,30 @@
   position: relative;
 }
 
-#espacio1{
+#espacio1 {
   position: absolute;
   right: 60%;
   bottom: 50%;
 }
 
-#espacio2{
+#espacio2 {
   position: absolute;
   left: 70%;
   bottom: 50%;
 }
 
-#espacio3{
+#espacio3 {
   position: absolute;
   left: 78%;
   top: 50%;
 }
 
-.posicionadoSVG{
+.posicionadoSVG {
   position: relative;
+  cursor: pointer;
 }
 
-.posicionadoSVG > article{
+.posicionadoSVG > article {
   /* display: none; */
   border-radius: 15px;
   height: 300px;
@@ -157,7 +158,10 @@
 }
 
 .info-existencia {
-  display: none;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+  display: flex;
   flex-flow: column nowrap;
   justify-content: center;
   align-items: center;
@@ -175,7 +179,12 @@
   color: var(--terceary-color);
 }
 
-
+#espacio1:hover > .info-existencia,
+#espacio2:hover > .info-existencia,
+#espacio3:hover > .info-existencia {
+  visibility: visible;
+  opacity: 1;
+}
 
 /* Muestra la capa al hacer hover sobre la tarjeta de producto */
 .main-content-product-card:hover .product-card-overlay {
@@ -191,44 +200,161 @@
   margin-bottom: 20px; /* Un poco de espacio debajo del título */
 }
 
-/* FOOTER */
-footer {
-    background-color: var(--primary-color);
-    color: var(--terceary-color);
-    text-align: center;
-    padding: 10px;
-    bottom: 0;
-    width: 100%;
+.form-group {
     display: flex;
-    flex-flow: row nowrap;
-    justify-content: space-between;
-    align-items: center;
+    flex-direction: column;
+    margin: 22px 0;
 }
 
-#youtube:hover, #twitter:hover, #facebook:hover, #github:hover{
+.shadow-drop-center {
+    animation: shadow-drop-center 0.4s linear both;
+}
+
+@keyframes shadow-drop-center {
+    0% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+
+    100% {
+        box-shadow: 0 0 20px 0 rgba(255, 255, 255, .55)
+    }
+}
+
+#MapaInteractivo {
+  justify-content: center;
+}
+#MapaInteractivo > h5 {
+  height:1.5em;
+  border-radius: 10px;
+  border: 1px solid var(--secondary-color);
+  background-color: var(--primary-color);
+  text-align: center;
+  color: var(--terceary-color);
+  font-size: 2em;
+  margin-top: 10%;
+}
+
+/* Animación de sombra y borde al enfocar un campo */
+.login-form__input:focus{
+    box-shadow: 0 0 15px var(--terceary-color);
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+.login-form {
+    max-width: 440px;
+    min-height: 500px;
+    border: 2px solid black;
+    box-shadow: 0 0 20px rgb(0, 0, 0.2);
+    background: var(--secondary-color);
+    border-radius: 10px;
+    text-align: center;
+    padding: 50px;
+    margin: 2em auto;
+}
+
+.login-form .login-form__title {
+    font-size: 2.5em;
+    margin: 10px 0;
+    color: #fff;
+
+}
+
+.login-form__form {
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+}
+
+.login-form__form label {
+    text-align: center;
+    text-align: left;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.login-form__input {
+    border-radius: 20px;
+    padding: 10px;
+    border: 1px solid var(--secondary-color);
+    background-color: var(--terceary-color);
+    outline: none;
+}
+
+.login-form__input::placeholder {
+    color: var(--secondary-color);
+    /* Usar una variable de color */
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #d6f1ec;
+}
+
+.btn {
+    width: 50%;
+    display: block;
+    margin: 0.5rem auto 0;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid var(--secondary-color);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #d6f1ec;
+    transform: translateY(-2px);
+    animation: shadow-drop-center 0.4s linear both;
+}
+
+/* FOOTER */
+footer {
+  background-color: var(--primary-color);
+  color: var(--terceary-color);
+  text-align: center;
+  padding: 10px;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  flex-flow: row nowrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#youtube:hover,
+#twitter:hover,
+#facebook:hover,
+#github:hover {
   transform: rotate(360deg);
 }
 
-#youtube, #twitter, #facebook, #github {
+#youtube,
+#twitter,
+#facebook,
+#github {
   color: var(--terceary-color);
   transition: all 0.5s ease;
   cursor: pointer;
 }
 
-#youtube:hover{
-  color: #FF1811;
+#youtube:hover {
+  color: #ff1811;
 }
 
-#twitter:hover{
-  color: #1C9CEA;
+#twitter:hover {
+  color: #1c9cea;
 }
 
-#facebook:hover{
-  color: #0866FF;
+#facebook:hover {
+  color: #0866ff;
 }
 
-#github:hover{
-  color: #F7F7F7;
+#github:hover {
+  color: #f7f7f7;
 }
 
 .main-footer-social {

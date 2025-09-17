@@ -47,6 +47,9 @@
           <li class="header-nav-list-item">
             <a href="../views/login.html">Contáctanos</a>
           </li>
+          <li class="header-nav-list-item">
+            <a href="#Registro">Iniciar sesión</a>
+          </li>
           <li class="header-nav-list-item" id="cart">
             <img src="../src/carrito.png" alt="Carrito de compras" />
             <article id="carrito" class="car-style">
@@ -312,6 +315,7 @@
         </article>
       </section>
       <section id="MapaInteractivo" class="main-content-section section-4">
+        <h5>Disponibilidad de nuestros productos</h5>
         <article id="espacio1" class="posicionadoSVG">
           <svg width="100" height="100" xmlns="http://www.w3.org/2000/svg">
             <circle
@@ -360,6 +364,38 @@
             <p>20 en existencia</p>
           </article>
         </article>
+      </section>
+      <section id="Registro">
+        <section class="login-form">
+          <h2 class="login-form__title">Inicio de sesión</h2>
+          <form class="login-form__form">
+            <div class="form-group">
+              <label class="login-form__label" for="name">Correo</label>
+              <input
+                class="login-form__input"
+                type="text"
+                name="name"
+                id="name"
+                placeholder="Direccion de correo"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="login-form__label" for="password">Contraseña</label>
+              <input
+                class="login-form__input"
+                type="password"
+                name="email"
+                id="email"
+                placeholder="password"
+                required
+              />
+            </div>
+
+            <input class="btn" type="submit" value="Iniciar sesión" />
+          </form>
+        </section>
       </section>
     </main>
     <!-- Apertura del footer-->
