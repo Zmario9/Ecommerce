@@ -119,7 +119,63 @@
   background-repeat: no-repeat;
   background-position: center;
   background-size: cover;
+  position: relative;
 }
+
+#espacio1{
+  position: absolute;
+  right: 60%;
+  bottom: 50%;
+}
+
+#espacio2{
+  position: absolute;
+  left: 70%;
+  bottom: 50%;
+}
+
+#espacio3{
+  position: absolute;
+  left: 78%;
+  top: 50%;
+}
+
+.posicionadoSVG{
+  position: relative;
+}
+
+.posicionadoSVG > article{
+  /* display: none; */
+  border-radius: 15px;
+  height: 300px;
+  width: 350px;
+  position: absolute;
+  top: -135%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: var(--secondary-color);
+}
+
+.info-existencia {
+  display: none;
+  flex-flow: column nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1em;
+}
+
+.info-existencia > img {
+  width: 100%;
+  height: 50%;
+  object-fit: cover;
+}
+
+.info-existencia > p {
+  font-size: 2em;
+  color: var(--terceary-color);
+}
+
+
 
 /* Muestra la capa al hacer hover sobre la tarjeta de producto */
 .main-content-product-card:hover .product-card-overlay {
